@@ -52,53 +52,172 @@
       <div class="prompt"><i></i> TOOLKIT MODULES · ACCESS PLANS · DIRECT CONTACT</div>
     </section>
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <div class="section-title"><small>// Toolkit modules</small><h2 id="features-title">Explore every feature</h2></div>
-      <p class="feature-intro">Open a category to see its tools. Select any individual feature to read what it is designed to inspect or test.</p>
+      <div class="section-title"><small>// SPINOX V9 toolkit</small><h2 id="features-title">Explore every feature</h2></div>
+      <p class="feature-intro">Explore the modules included in SPINOX V9. Open a category, then select an individual feature to read its purpose and available controls.</p>
       <div class="modules">
-        <details class="module"><summary>01 / ESP TESTER</summary><div class="module-desc">Visual debugging overlays for inspecting entities, screen positions and spatial information.<div class="feature-list">
-          <details class="feature"><summary>ESP</summary><p>Displays visual markers for selected entities to help verify entity detection and on-screen tracking.</p></details>
-          <details class="feature"><summary>LINE</summary><p>Draws a line between a screen reference point and an entity to test direction and positioning.</p></details>
-          <details class="feature"><summary>BOX</summary><p>Draws a 2D rectangle around an entity to check screen-space bounds and alignment.</p></details>
-          <details class="feature"><summary>BOX 3D</summary><p>Shows a 3D box representation to inspect spatial bounds and orientation.</p></details>
-          <details class="feature"><summary>OBJECT</summary><p>Marks detected objects so their positions can be distinguished from other entity types.</p></details>
-          <details class="feature"><summary>NAME</summary><p>Displays an entity name or label to verify name retrieval and text placement.</p></details>
-          <details class="feature"><summary>DISTANCE</summary><p>Displays calculated distance to an entity so distance values and formatting can be checked.</p></details>
-          <details class="feature"><summary>SKELETON</summary><p>Draws bone connections to inspect bone positions, hierarchy mapping and skeleton alignment.</p></details>
+        <details class="module"><summary>01 / ESP TESTER</summary><div class="module-desc">Visual entity inspection and on-screen rendering tools. Select a class and configure the available visual overlays and source export.<div class="feature-list">
+          <details class="feature"><summary>ESP ENABLE</summary><p>Enables or disables the ESP display for the selected target class.</p></details>
+          <details class="feature"><summary>ESP LINE</summary><p>Draws a screen-space line between the selected entity and a configured screen reference point.</p></details>
+          <details class="feature"><summary>LINE 3D</summary><p>Projects a three-dimensional direction line into the camera view to help inspect the entity's world position.</p></details>
+          <details class="feature"><summary>ESP BOX</summary><p>Draws a two-dimensional bounding rectangle around a selected entity using its projected screen bounds.</p></details>
+          <details class="feature"><summary>ESP BOX 3D</summary><p>Renders a 3D box representation around an entity to inspect its spatial bounds in the scene.</p></details>
+          <details class="feature"><summary>ESP POSITION</summary><p>Visualises the selected entity's projected position on the screen.</p></details>
+          <details class="feature"><summary>ESP NAME</summary><p>Displays the selected entity's class or target name beside its visual marker.</p></details>
+          <details class="feature"><summary>ESP DISTANCE</summary><p>Displays the calculated distance between the camera and the selected entity.</p></details>
+          <details class="feature"><summary>ESP 360°</summary><p>Displays off-screen directional indicators when a tracked entity is outside the visible screen area.</p></details>
+          <details class="feature"><summary>ESP OBJECTS</summary><p>Collects and visualises selected live objects that match the chosen class filter.</p></details>
+          <details class="feature"><summary>ESP SKELETON</summary><p>Collects available bone positions and draws skeleton connections when the selected class exposes supported bone data.</p></details>
+          <details class="feature"><summary>CLASS FILTERS</summary><p>Filter the class list using the available categories, including Objects, Item, SPINOX and All.</p></details>
+          <details class="feature"><summary>ESP SETTINGS</summary><p>Configure supported drawing options and visual parameters for the selected ESP mode.</p></details>
+          <details class="feature"><summary>SAVE ESP SOURCE CODE</summary><p>Exports the ESP source generated from the currently selected ESP configuration.</p></details>
         </div></div></details>
-        <details class="module"><summary>02 / TOOL TESTER</summary><div class="module-desc">Explore IL2CPP runtime structures and test code-inspection components.<div class="feature-list">
-          <details class="feature"><summary>HOOK</summary><p>Tests a selected method interception point in an authorised test environment.</p></details>
-          <details class="feature"><summary>METHODS</summary><p>Lists methods belonging to a class and displays available method metadata.</p></details>
-          <details class="feature"><summary>FIELDS</summary><p>Inspects class fields and metadata to identify stored members and their types.</p></details>
-          <details class="feature"><summary>CLASSES</summary><p>Explores discovered classes and namespaces to understand the application's type structure.</p></details>
+
+        <details class="module"><summary>02 / AIMBOT TESTER</summary><div class="module-desc">A dedicated targeting configuration area with separate Camera, Player and Gun modes, class selection and body-field selection.<div class="feature-list">
+          <details class="feature"><summary>AIMBOT CAMERA</summary><p>Enables the camera-based targeting mode and exposes its corresponding configuration options.</p></details>
+          <details class="feature"><summary>AIMBOT PLAYER</summary><p>Enables the player targeting mode for the selected class and configured body field.</p></details>
+          <details class="feature"><summary>AIMBOT GUN</summary><p>Enables the gun-related targeting mode and its available settings.</p></details>
+          <details class="feature"><summary>CLASS PICKER</summary><p>Browse discovered classes and choose the class used by the targeting configuration.</p></details>
+          <details class="feature"><summary>BODY FIELD PICKER</summary><p>Browse available body-related fields for the selected class and choose the target field.</p></details>
+          <details class="feature"><summary>SAVE AIMBOT SOURCE CODE</summary><p>Exports source code using the selected Camera, Player, Gun and body-field settings.</p></details>
         </div></div></details>
-        <details class="module"><summary>03 / CHAMS TESTER</summary><div class="module-desc">Test material and rendering effects to evaluate visual feedback in a supported scene.<div class="feature-list">
-          <details class="feature"><summary>GLOW</summary><p>Applies a glow-style effect to test highlight visibility and intensity.</p></details>
-          <details class="feature"><summary>CHAMS</summary><p>Tests alternate material colours or rendering styles to evaluate visual separation.</p></details>
+
+        <details class="module"><summary>03 / TOOL TESTER – IL2CPP</summary><div class="module-desc">Explore runtime IL2CPP metadata and inspect the relationship between classes, methods, fields and object instances.<div class="feature-list">
+          <details class="feature"><summary>CLASSES</summary><p>Browse discovered IL2CPP classes and inspect their available type information.</p></details>
+          <details class="feature"><summary>METHODS</summary><p>Inspect methods associated with a selected class and review the method information exposed by the tool.</p></details>
+          <details class="feature"><summary>FIELDS</summary><p>Inspect class fields and their available metadata, including field names and types where provided.</p></details>
+          <details class="feature"><summary>HOOK</summary><p>Configure a hook for a selected method using the supported hook implementation and architecture.</p></details>
+          <details class="feature"><summary>INSTANCES</summary><p>Inspect discovered live instances associated with a selected class.</p></details>
+          <details class="feature"><summary>TOOL PRO IL2CPP</summary><p>Open the live IL2CPP tool workflow for runtime inspection.</p></details>
+          <details class="feature"><summary>TOOL OTHER GAMES</summary><p>Open the workflow for analysing supported dumped game metadata.</p></details>
+          <details class="feature"><summary>TOOL OFFSET TESTER</summary><p>Open the offset and hook-oriented tools available in the project.</p></details>
         </div></div></details>
-        <details class="module"><summary>04 / OBJECT TESTER</summary><div class="module-desc">Test object transform operations and observe position and size changes.<div class="feature-list">
-          <details class="feature"><summary>OBJECT.MOVE</summary><p>Changes an object's position to test movement values and transform updates.</p></details>
-          <details class="feature"><summary>OBJECT.SCALE</summary><p>Adjusts object scale to verify size changes and transform behaviour.</p></details>
-          <details class="feature"><summary>OBJECT.TELEPORT</summary><p>Moves an object to a specified destination position to test coordinate updates.</p></details>
+
+        <details class="module"><summary>04 / CHAMS TESTER</summary><div class="module-desc">Visual material and shader testing options for evaluating rendering styles and visibility effects in a supported scene.<div class="feature-list">
+          <details class="feature"><summary>SHADING</summary><p>Tests a shading effect on selected render targets.</p></details>
+          <details class="feature"><summary>OUTLINE</summary><p>Applies an outline-style rendering effect to make selected targets visually distinct.</p></details>
+          <details class="feature"><summary>VISIBILITY OUTLINE</summary><p>Tests outline rendering with visibility-aware handling.</p></details>
+          <details class="feature"><summary>VISIBILITY SHADING</summary><p>Tests shading behaviour according to the visibility state supported by the rendering path.</p></details>
+          <details class="feature"><summary>SHADING + OUTLINE</summary><p>Combines shading and outline effects in the supported visibility mode.</p></details>
+          <details class="feature"><summary>GLOW</summary><p>Enables a glow-style effect and exposes a glow-intensity control.</p></details>
+          <details class="feature"><summary>RAINBOW</summary><p>Applies a continuously changing colour effect; the related controls include colour animation speed.</p></details>
+          <details class="feature"><summary>STENCIL OUTLINE</summary><p>Uses a stencil-based rendering approach to produce an outline effect.</p></details>
+          <details class="feature"><summary>SHADER SELECTION</summary><p>Inspect available shader choices and select a supported shader for the visual effect.</p></details>
+          <details class="feature"><summary>COLOUR CONTROLS</summary><p>Adjust the supported visual colours and effect parameters.</p></details>
         </div></div></details>
-        <details class="module"><summary>05 / MEMORY TESTER</summary><div class="module-desc">Inspect common memory data types and numeric representations in a test process.<div class="feature-list">
-          <details class="feature"><summary>DWORD</summary><p>Tests a 32-bit integer value.</p></details>
-          <details class="feature"><summary>FLOAT</summary><p>Tests a 32-bit floating-point value, useful for decimal numbers.</p></details>
-          <details class="feature"><summary>BYTE</summary><p>Tests an 8-bit value, commonly represented from 0 to 255.</p></details>
-          <details class="feature"><summary>QWORD</summary><p>Tests a 64-bit value for wider integer data.</p></details>
-          <details class="feature"><summary>WORD</summary><p>Tests a 16-bit value.</p></details>
+
+        <details class="module"><summary>05 / OBJECT TESTER</summary><div class="module-desc">Discover and inspect scene objects, then test supported transform and object-management operations.<div class="feature-list">
+          <details class="feature"><summary>OBJECT FIND</summary><p>Search and filter scene objects using the available object categories, including Collider and Live Objects.</p></details>
+          <details class="feature"><summary>OBJECT MOVE</summary><p>Change a selected object's position using the available transform controls.</p></details>
+          <details class="feature"><summary>OBJECT SCALE</summary><p>Adjust the selected object's scale and inspect the resulting size change.</p></details>
+          <details class="feature"><summary>OBJECT TELEPORT</summary><p>Set a selected object's position to a chosen destination coordinate.</p></details>
+          <details class="feature"><summary>FREEZE OBJECT</summary><p>Use the available freeze control to hold a selected object's transform state.</p></details>
+          <details class="feature"><summary>FREEZE IN FRONT</summary><p>Use the front-of-camera freeze mode to keep the selected object positioned relative to the camera.</p></details>
+          <details class="feature"><summary>OBJECT ROTATION</summary><p>Adjust the selected object's rotation using its transform axes.</p></details>
+          <details class="feature"><summary>OBJECT POSITION</summary><p>Inspect the selected object's current position coordinates.</p></details>
+          <details class="feature"><summary>OBJECT INSTANCE</summary><p>Browse object instances discovered for the selected class.</p></details>
+          <details class="feature"><summary>OBJECT SCAN</summary><p>Scan and collect matching objects in the current scene.</p></details>
+          <details class="feature"><summary>AUTO UPDATE</summary><p>Automatically refreshes the object results on the interval configured by the project.</p></details>
+          <details class="feature"><summary>FLY CIRCLE SCAN</summary><p>Enables the circular scan mode and its related scan control.</p></details>
+          <details class="feature"><summary>AIM SCAN</summary><p>Enables the Aim Scan option in the object scanning interface.</p></details>
+          <details class="feature"><summary>OBJECT MERGER</summary><p>Opens the advanced object-merger workflow for working with selected scene objects.</p></details>
+          <details class="feature"><summary>BODY PARTS SCAN</summary><p>Scans for supported body-part objects and displays the collected results.</p></details>
+          <details class="feature"><summary>COPY CODE</summary><p>Copies the available generated object-operation code for reuse in your project.</p></details>
         </div></div></details>
-        <details class="module"><summary>06 / TYK TESTER</summary><div class="module-desc">Value-based memory search for narrowing down possible offsets.<div class="feature-list">
-          <details class="feature"><summary>FIND OFFSET IN VALUE</summary><p>Searches for memory locations containing a specified value. A match is only a candidate; verify its meaning before relying on the resulting offset.</p></details>
+
+        <details class="module"><summary>06 / MEMORY TESTER</summary><div class="module-desc">Search and inspect memory values using the supported data types, region filters and result-refinement controls.<div class="feature-list">
+          <details class="feature"><summary>DWORD</summary><p>Searches or inspects a 32-bit integer value.</p></details>
+          <details class="feature"><summary>FLOAT</summary><p>Searches or inspects a 32-bit floating-point value.</p></details>
+          <details class="feature"><summary>BYTE</summary><p>Searches or inspects an 8-bit value.</p></details>
+          <details class="feature"><summary>DOUBLE</summary><p>Searches or inspects a 64-bit floating-point value.</p></details>
+          <details class="feature"><summary>WORD</summary><p>Searches or inspects a 16-bit value.</p></details>
+          <details class="feature"><summary>QWORD</summary><p>Searches or inspects a 64-bit integer value.</p></details>
+          <details class="feature"><summary>UTF-8</summary><p>Searches memory for text represented using UTF-8 encoding.</p></details>
+          <details class="feature"><summary>UTF-16</summary><p>Searches memory for text represented using UTF-16 encoding.</p></details>
+          <details class="feature"><summary>VALUE SEARCH</summary><p>Starts a memory search using the selected data type and input value.</p></details>
+          <details class="feature"><summary>REGION FILTER</summary><p>Limits a search to the selected memory regions.</p></details>
+          <details class="feature"><summary>REFINE</summary><p>Refines previous search results using a new value or comparison.</p></details>
+          <details class="feature"><summary>PRO FIND</summary><p>Provides additional result-filtering options for tracking changed or unchanged values.</p></details>
+          <details class="feature"><summary>FILTER RESULTS</summary><p>Filters the current result list to make candidate addresses easier to inspect.</p></details>
+          <details class="feature"><summary>EDIT VALUE</summary><p>Edits the selected result using the chosen data type.</p></details>
+          <details class="feature"><summary>EDIT ALL</summary><p>Applies the entered value to the supported results in the current list.</p></details>
+          <details class="feature"><summary>FREEZE VALUE</summary><p>Locks a selected value using the available freeze mechanism.</p></details>
+          <details class="feature"><summary>UNFREEZE / REMOVE</summary><p>Stops freezing a value or removes selected entries from the result list.</p></details>
         </div></div></details>
-        <details class="module"><summary>07 / CAMERA TESTER</summary><div class="module-desc">Test camera controls and observe camera behaviour in a supported scene.<div class="feature-list">
-          <details class="feature"><summary>MOVE</summary><p>Tests camera movement and position updates.</p></details>
-          <details class="feature"><summary>BLOCK</summary><p>Tests a camera restriction option and checks whether the expected movement is prevented.</p></details>
+
+        <details class="module"><summary>07 / TYK TESTER</summary><div class="module-desc">A value-based offset analysis workflow connected to the memory scanner. Results should be treated as candidates and verified before use.<div class="feature-list">
+          <details class="feature"><summary>FIND OFFSET IN VALUE</summary><p>Uses a selected value or address as the starting point for finding related offset candidates.</p></details>
+          <details class="feature"><summary>CLASS / FIELD ANALYSIS</summary><p>Displays class and field information when the inspected address can be associated with available IL2CPP metadata.</p></details>
+          <details class="feature"><summary>OFFSET MATCHES</summary><p>Shows candidate field or offset matches returned by the analysis.</p></details>
+          <details class="feature"><summary>LIVE MEMORY VIEW</summary><p>Inspects the selected memory location and its available value information.</p></details>
         </div></div></details>
-        <details class="module"><summary>08 / SAVE CODE</summary><div class="module-desc">Save source sections and code output for review and organisation.<div class="feature-list">
-          <details class="feature"><summary>SAVE SOURCE</summary><p>Exports available source code to a file for later review.</p></details>
-          <details class="feature"><summary>SAVE AIMBOT SOURCE</summary><p>Saves the aimbot-related source section separately.</p></details>
-          <details class="feature"><summary>SAVE ESP SOURCE</summary><p>Saves the ESP-related source section separately.</p></details>
-          <details class="feature"><summary>SAVE CODE HOOK</summary><p>Stores hook-related code output for later inspection or reuse.</p></details>
+
+        <details class="module"><summary>08 / CAMERA TESTER</summary><div class="module-desc">Discover available Unity cameras and test the camera selection, movement and view controls provided by the project.<div class="feature-list">
+          <details class="feature"><summary>CAMERA SCANNER</summary><p>Scans for camera objects available to the runtime camera module.</p></details>
+          <details class="feature"><summary>CAMERA SELECTOR</summary><p>Selects a discovered camera as the active target for camera controls.</p></details>
+          <details class="feature"><summary>RESCAN CAMERAS</summary><p>Runs the camera discovery process again to refresh the available camera list.</p></details>
+          <details class="feature"><summary>CAMERA MOVE</summary><p>Moves the selected camera using the module's movement controls.</p></details>
+          <details class="feature"><summary>SCREEN MOVEMENT</summary><p>Uses screen-relative directions for vertical camera movement.</p></details>
+          <details class="feature"><summary>GROUND MOVEMENT</summary><p>Moves the camera along ground-relative forward and backward directions.</p></details>
+          <details class="feature"><summary>SWITCH JOYSTICK</summary><p>Switches to the on-screen joystick control for camera movement.</p></details>
+          <details class="feature"><summary>FORWARD PUSH</summary><p>Applies forward camera movement using the current camera direction.</p></details>
+          <details class="feature"><summary>FREEZE CAMERA</summary><p>Enables the camera freeze control to hold its movement state.</p></details>
+          <details class="feature"><summary>CAMERA SPEED</summary><p>Adjusts the movement speed used by the camera controls.</p></details>
+          <details class="feature"><summary>FOV / ZOOM</summary><p>Adjusts the camera field of view to change the visible scene area.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>09 / SAVE CODE</summary><div class="module-desc">Export and organise generated source code from supported SPINOX modules and hook configurations.<div class="feature-list">
+          <details class="feature"><summary>SAVE CODE</summary><p>Saves the available generated source code to a file for later review.</p></details>
+          <details class="feature"><summary>COPY CODE</summary><p>Copies generated source text to the clipboard when the copy action is available.</p></details>
+          <details class="feature"><summary>SAVE ESP SOURCE</summary><p>Exports the configured ESP source separately from other generated code.</p></details>
+          <details class="feature"><summary>SAVE AIMBOT SOURCE</summary><p>Exports the selected Aimbot configuration as a separate source output.</p></details>
+          <details class="feature"><summary>SAVE CODE HOOK</summary><p>Saves the hook-related source output for the selected method and hook setup.</p></details>
+          <details class="feature"><summary>DOBBY</summary><p>Selects the Dobby hook backend where supported by the target architecture.</p></details>
+          <details class="feature"><summary>MSHOOK</summary><p>Selects the MSHook backend where supported by the project configuration.</p></details>
+          <details class="feature"><summary>A64HOOK</summary><p>Selects the A64Hook implementation for supported 64-bit targets.</p></details>
+          <details class="feature"><summary>SAVE UI</summary><p>Exports the supported ImGui interface code and related generated UI elements.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>10 / TRACE TESTER</summary><div class="module-desc">A runtime tracing view for following selected method activity and reviewing collected call information.<div class="feature-list">
+          <details class="feature"><summary>METHOD TRACE</summary><p>Tracks selected method activity through the trace workflow.</p></details>
+          <details class="feature"><summary>CALL COUNT</summary><p>Displays the number of recorded calls for the selected trace target.</p></details>
+          <details class="feature"><summary>CALL DETAILS</summary><p>Shows collected call information such as the target address and available caller details.</p></details>
+          <details class="feature"><summary>TRACE LIMIT</summary><p>Controls the maximum amount of trace activity retained by the tracing interface.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>11 / DUMP & ANALYZER</summary><div class="module-desc">Generate IL2CPP metadata dumps and inspect supported dumped game files.<div class="feature-list">
+          <details class="feature"><summary>START DUMP</summary><p>Starts the IL2CPP dump process and reports its completion status.</p></details>
+          <details class="feature"><summary>DUMP PATH</summary><p>Choose the available Android media, Documents, SPINOX or custom output directory.</p></details>
+          <details class="feature"><summary>DUMP PROGRESS</summary><p>Displays dump progress and assembly processing status.</p></details>
+          <details class="feature"><summary>CLASS COUNTERS</summary><p>Shows dumped, skipped and failed class counts as the dump runs.</p></details>
+          <details class="feature"><summary>DUMPED FILE ANALYSIS</summary><p>Opens the tool for analysing supported previously dumped metadata files.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>12 / SYSTEM INFO</summary><div class="module-desc">Review application and runtime information detected by SPINOX.<div class="feature-list">
+          <details class="feature"><summary>GAME PACKAGE</summary><p>Displays the detected game package name and application identity.</p></details>
+          <details class="feature"><summary>GAME VERSION</summary><p>Displays the available application version information.</p></details>
+          <details class="feature"><summary>ARCHITECTURE</summary><p>Shows the detected process architecture where available.</p></details>
+          <details class="feature"><summary>UNITY / IL2CPP INFO</summary><p>Displays available Unity and IL2CPP runtime information, including detected library details.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>13 / MENU CUSTOMIZATION</summary><div class="module-desc">Personalise the SPINOX interface using the appearance and display options provided by the menu.<div class="feature-list">
+          <details class="feature"><summary>THEME & COLOURS</summary><p>Customise supported interface colours and visual theme settings.</p></details>
+          <details class="feature"><summary>FONT SIZE</summary><p>Adjust the interface text size for comfortable reading.</p></details>
+          <details class="feature"><summary>TRANSPARENCY</summary><p>Adjust supported menu transparency settings.</p></details>
+          <details class="feature"><summary>LANGUAGE</summary><p>Choose from the language options provided by the interface.</p></details>
+          <details class="feature"><summary>ANIMATION</summary><p>Configure supported menu animation behaviour.</p></details>
+          <details class="feature"><summary>TAB VISIBILITY</summary><p>Choose which supported menu tabs are displayed.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>14 / FPS & SYSTEM TOOLS</summary><div class="module-desc">Additional interface and runtime utilities included with the project.<div class="feature-list">
+          <details class="feature"><summary>FPS DISPLAY</summary><p>Displays the current frame-rate information where available.</p></details>
+          <details class="feature"><summary>MEMORY DISPLAY</summary><p>Shows the memory-use information exposed by the system monitor.</p></details>
+          <details class="feature"><summary>FLOATING MENU</summary><p>Controls the floating menu entry point and its visibility.</p></details>
+          <details class="feature"><summary>LOGGER</summary><p>Provides access to the application's diagnostic logging output.</p></details>
+        </div></div></details>
+
+        <details class="module"><summary>15 / ESP2 & OBJECT SCALER</summary><div class="module-desc">An additional object-visualisation and scaling component included in the project for supported Cocos environments.<div class="feature-list">
+          <details class="feature"><summary>ESP2</summary><p>Provides the additional ESP2 visualisation path included in the project.</p></details>
+          <details class="feature"><summary>OBJECT SCALER</summary><p>Provides object-size adjustment controls in the supported Cocos workflow.</p></details>
         </div></div></details>
       </div>
     </section>
