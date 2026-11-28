@@ -19,19 +19,88 @@
     .contact{padding:0 0 60px;scroll-margin-top:20px}.contact-box{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 25px;border:1px solid var(--line);border-radius:9px;background:radial-gradient(ellipse at 80% 120%,rgba(48,150,83,.14),transparent 44%),#111a17}.contact-copy small{color:var(--green);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.contact-copy h2{font-size:22px;letter-spacing:-.04em;margin:6px 0 0}.socials{display:flex;gap:10px}.social{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);border-radius:7px;background:rgba(7,12,10,.35);transition:.2s}.social:hover{border-color:rgba(87,242,135,.44)}.social svg{width:19px;height:19px;flex:none}.social span{font-size:11px;font-weight:600}.footer{border-top:1px solid var(--line);color:#829188;font:9px var(--mono);letter-spacing:.04em}.footer-inner{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px}.footer-brand{color:#b5c3ba;letter-spacing:.08em}.footer-brand span{color:var(--green)}
     @media(max-width:650px){.wrap{width:calc(100% - 34px)}.nav{height:64px}.brand{font-size:12px}.brand img{width:28px;height:28px}.nav-links{gap:14px;font-size:11px}.hero{padding:63px 0 50px}.hero h1{font-size:clamp(42px,12vw,61px)}.hero p{font-size:13px}.section{padding-bottom:51px}.section-title h2{font-size:27px}.plans{grid-template-columns:1fr;gap:10px}.plan{min-height:0;padding:19px 20px}.price{font-size:39px;margin-top:16px}.plan-line{margin:13px 0 10px}.payment-card{padding:19px 14px}.payment-list{gap:8px}.pay-item{min-width:calc(50% - 5px);flex:1;padding:10px 8px;font-size:11px}.contact{padding-bottom:44px}.contact-box{align-items:flex-start;flex-direction:column;padding:20px}.socials{width:100%}.social{flex:1;justify-content:center}.footer-inner{min-height:50px;font-size:8px}.footer-inner>span{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  
+    .feature-intro{color:#a4b2ac;font-size:13px;line-height:1.7;max-width:620px;margin:10px auto 24px;text-align:center}
+    .modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .module{border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,rgba(18,29,25,.9),rgba(13,19,17,.94));overflow:hidden}
+    .module[open]{border-color:rgba(87,242,135,.45)}
+    .module>summary{cursor:pointer;list-style:none;padding:17px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px}
+    .module>summary::-webkit-details-marker,.feature>summary::-webkit-details-marker{display:none}
+    .module>summary:after{content:'+';font:20px var(--mono);color:var(--green)}
+    .module[open]>summary:after{content:'−'}
+    .module-desc{padding:0 18px 16px;border-top:1px solid var(--line);color:#a4b2ac;font-size:12px;line-height:1.7}
+    .feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+    .feature{border:1px solid rgba(196,229,211,.1);border-radius:6px;background:#ffffff06;overflow:hidden}
+    .feature>summary{cursor:pointer;list-style:none;padding:10px;color:#e7f2eb;font:10px var(--mono);display:flex;justify-content:space-between;gap:8px}
+    .feature>summary:after{content:'+';color:var(--green)}
+    .feature[open]>summary:after{content:'−'}
+    .feature p{margin:0;padding:0 10px 11px;color:#9aaba0;font-size:11px;line-height:1.65}
+    @media(max-width:650px){.modules{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
   <header class="wrap nav">
     <a class="brand" href="#top" aria-label="SPINOX home"><img src="/spinox-mark.svg" alt="" /><span>SPINOX<em> / IL2CPP</em></span></a>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#plans">Pricing</a><a href="#contact">Contact</a></nav>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#plans">Pricing</a><a href="#contact">Contact</a></nav>
   </header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="eyebrow">Developer toolkit</div>
       <h1 id="hero-title">IL2CPP TOOL<br /><span>BY SPINOX</span></h1>
-      <p>Choose your access plan and contact SPINOX directly to purchase.</p>
-      <div class="prompt"><i></i> THREE PLANS · DIRECT CONTACT</div>
+      <p>Explore the IL2CPP testing toolkit, discover what each module does, and choose the access plan that fits your needs.</p>
+      <div class="prompt"><i></i> TOOLKIT MODULES · ACCESS PLANS · DIRECT CONTACT</div>
+    </section>
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-title"><small>// Toolkit modules</small><h2 id="features-title">Explore every feature</h2></div>
+      <p class="feature-intro">Open a category to see its tools. Select any individual feature to read what it is designed to inspect or test.</p>
+      <div class="modules">
+        <details class="module"><summary>01 / ESP TESTER</summary><div class="module-desc">Visual debugging overlays for inspecting entities, screen positions and spatial information.<div class="feature-list">
+          <details class="feature"><summary>ESP</summary><p>Displays visual markers for selected entities to help verify entity detection and on-screen tracking.</p></details>
+          <details class="feature"><summary>LINE</summary><p>Draws a line between a screen reference point and an entity to test direction and positioning.</p></details>
+          <details class="feature"><summary>BOX</summary><p>Draws a 2D rectangle around an entity to check screen-space bounds and alignment.</p></details>
+          <details class="feature"><summary>BOX 3D</summary><p>Shows a 3D box representation to inspect spatial bounds and orientation.</p></details>
+          <details class="feature"><summary>OBJECT</summary><p>Marks detected objects so their positions can be distinguished from other entity types.</p></details>
+          <details class="feature"><summary>NAME</summary><p>Displays an entity name or label to verify name retrieval and text placement.</p></details>
+          <details class="feature"><summary>DISTANCE</summary><p>Displays calculated distance to an entity so distance values and formatting can be checked.</p></details>
+          <details class="feature"><summary>SKELETON</summary><p>Draws bone connections to inspect bone positions, hierarchy mapping and skeleton alignment.</p></details>
+        </div></div></details>
+        <details class="module"><summary>02 / TOOL TESTER</summary><div class="module-desc">Explore IL2CPP runtime structures and test code-inspection components.<div class="feature-list">
+          <details class="feature"><summary>HOOK</summary><p>Tests a selected method interception point in an authorised test environment.</p></details>
+          <details class="feature"><summary>METHODS</summary><p>Lists methods belonging to a class and displays available method metadata.</p></details>
+          <details class="feature"><summary>FIELDS</summary><p>Inspects class fields and metadata to identify stored members and their types.</p></details>
+          <details class="feature"><summary>CLASSES</summary><p>Explores discovered classes and namespaces to understand the application's type structure.</p></details>
+        </div></div></details>
+        <details class="module"><summary>03 / CHAMS TESTER</summary><div class="module-desc">Test material and rendering effects to evaluate visual feedback in a supported scene.<div class="feature-list">
+          <details class="feature"><summary>GLOW</summary><p>Applies a glow-style effect to test highlight visibility and intensity.</p></details>
+          <details class="feature"><summary>CHAMS</summary><p>Tests alternate material colours or rendering styles to evaluate visual separation.</p></details>
+        </div></div></details>
+        <details class="module"><summary>04 / OBJECT TESTER</summary><div class="module-desc">Test object transform operations and observe position and size changes.<div class="feature-list">
+          <details class="feature"><summary>OBJECT.MOVE</summary><p>Changes an object's position to test movement values and transform updates.</p></details>
+          <details class="feature"><summary>OBJECT.SCALE</summary><p>Adjusts object scale to verify size changes and transform behaviour.</p></details>
+          <details class="feature"><summary>OBJECT.TELEPORT</summary><p>Moves an object to a specified destination position to test coordinate updates.</p></details>
+        </div></div></details>
+        <details class="module"><summary>05 / MEMORY TESTER</summary><div class="module-desc">Inspect common memory data types and numeric representations in a test process.<div class="feature-list">
+          <details class="feature"><summary>DWORD</summary><p>Tests a 32-bit integer value.</p></details>
+          <details class="feature"><summary>FLOAT</summary><p>Tests a 32-bit floating-point value, useful for decimal numbers.</p></details>
+          <details class="feature"><summary>BYTE</summary><p>Tests an 8-bit value, commonly represented from 0 to 255.</p></details>
+          <details class="feature"><summary>QWORD</summary><p>Tests a 64-bit value for wider integer data.</p></details>
+          <details class="feature"><summary>WORD</summary><p>Tests a 16-bit value.</p></details>
+        </div></div></details>
+        <details class="module"><summary>06 / TYK TESTER</summary><div class="module-desc">Value-based memory search for narrowing down possible offsets.<div class="feature-list">
+          <details class="feature"><summary>FIND OFFSET IN VALUE</summary><p>Searches for memory locations containing a specified value. A match is only a candidate; verify its meaning before relying on the resulting offset.</p></details>
+        </div></div></details>
+        <details class="module"><summary>07 / CAMERA TESTER</summary><div class="module-desc">Test camera controls and observe camera behaviour in a supported scene.<div class="feature-list">
+          <details class="feature"><summary>MOVE</summary><p>Tests camera movement and position updates.</p></details>
+          <details class="feature"><summary>BLOCK</summary><p>Tests a camera restriction option and checks whether the expected movement is prevented.</p></details>
+        </div></div></details>
+        <details class="module"><summary>08 / SAVE CODE</summary><div class="module-desc">Save source sections and code output for review and organisation.<div class="feature-list">
+          <details class="feature"><summary>SAVE SOURCE</summary><p>Exports available source code to a file for later review.</p></details>
+          <details class="feature"><summary>SAVE AIMBOT SOURCE</summary><p>Saves the aimbot-related source section separately.</p></details>
+          <details class="feature"><summary>SAVE ESP SOURCE</summary><p>Saves the ESP-related source section separately.</p></details>
+          <details class="feature"><summary>SAVE CODE HOOK</summary><p>Stores hook-related code output for later inspection or reuse.</p></details>
+        </div></div></details>
+      </div>
     </section>
     <section class="wrap section" id="plans" aria-labelledby="plans-title">
       <div class="section-title"><small>// Access plans</small><h2 id="plans-title">Choose your plan</h2></div>
