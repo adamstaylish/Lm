@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b1110" />
   <meta name="description" content="EMOLA — IL2CPP toolkit, features, access plans and contact." />
   <title>EMOLA | IL2CPP TOOL</title>
-  <link rel="icon" type="image/svg+xml" href="/spinox-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="./spinox-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,23 +37,144 @@
     .feature p{margin:0;padding:0 10px 11px;color:#9aaba0;font-size:11px;line-height:1.65}
     @media(max-width:650px){.modules{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}}
 
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .language-control{display:inline-flex;align-items:center}
+    .language-control select{max-width:164px;border:1px solid var(--line);border-radius:7px;background:#111a17;color:#e9f4ed;padding:8px 10px;font:11px var(--sans);outline:none}
+    .language-control select:focus{border-color:rgba(87,242,135,.65)}
+    .download-section{padding-top:6px}
+    .download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .download-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(18,29,25,.95),rgba(13,19,17,.97));transition:transform .2s,border-color .2s,box-shadow .2s}
+    .download-card:hover{transform:translateY(-3px);border-color:rgba(87,242,135,.55);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+    .download-art{height:172px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(87,242,135,.18),transparent 52%),linear-gradient(135deg,#15271d,#0c1511)}
+    .download-art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,rgba(255,255,255,.025));pointer-events:none}
+    .download-art svg{width:56%;height:88%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.28))}
+    .art-kicker{position:absolute;top:13px;left:15px;color:#a9c6b2;font:9px var(--mono);letter-spacing:.13em}
+    .art-title{position:absolute;bottom:12px;right:15px;color:#e5f8eb;font:10px var(--mono);letter-spacing:.18em}
+    .art-zygisk{background:radial-gradient(circle at 50% 42%,rgba(72,193,255,.16),transparent 54%),linear-gradient(135deg,#12232a,#0c1511)}
+    .art-mod{background:radial-gradient(circle at 50% 42%,rgba(173,132,255,.17),transparent 54%),linear-gradient(135deg,#211a2d,#0c1511)}
+    .download-body{padding:17px 18px 18px}
+    .download-tag{color:var(--green);font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .download-body h3{margin:8px 0 7px;font-size:19px;letter-spacing:-.04em}
+    .download-body p{margin:0;color:#9eafa5;font-size:12px;line-height:1.65;min-height:40px}
+    .download-action{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);color:#c9f8d5;font:10px var(--mono);letter-spacing:.08em}
+    .download-action b{font-size:18px;color:var(--green);font-weight:400}
+    .tutorial-image{height:172px;position:relative;overflow:hidden;background:#050807}
+    .tutorial-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s;opacity:.86}
+    .tutorial-card:hover .tutorial-image img{transform:scale(1.035);opacity:1}
+    .play-button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:42px;border-radius:13px;background:#e62117;color:white;display:flex;align-items:center;justify-content:center;padding-left:3px;font-size:19px;box-shadow:0 4px 22px rgba(0,0,0,.4)}
+    html[dir="rtl"] .art-kicker{left:auto;right:15px}
+    html[dir="rtl"] .art-title{right:auto;left:15px}
+    html[dir="rtl"] .nav-links{direction:rtl}
+    html[dir="rtl"] .contact-box{direction:rtl}
+    @media(max-width:650px){
+      .nav{height:auto;min-height:64px;align-items:center;gap:10px;padding:10px 0}
+      .nav-links{gap:9px;flex-wrap:wrap;justify-content:flex-end}
+      .nav-links a{font-size:10px}
+      .language-control select{max-width:112px;padding:7px 6px;font-size:10px}
+      .download-grid{grid-template-columns:1fr;gap:11px}
+      .download-art,.tutorial-image{height:165px}
+      .download-body{padding:15px}
+    }
+    @media(max-width:390px){.nav{align-items:flex-start;flex-direction:column}.nav-links{width:100%;justify-content:space-between}.language-control select{max-width:130px}}
+
   </style>
 </head>
 <body>
   <header class="wrap nav">
-    <a class="brand" href="#top" aria-label="EMOLA home"><img src="/spinox-mark.svg" alt="" /><span>EMOLA<em> / IL2CPP</em></span></a>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#plans">Pricing</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#top" aria-label="EMOLA home"><img src="./spinox-mark.svg" alt="" /><span>EMOLA<em> / IL2CPP</em></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+    <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+    <a href="#features" data-i18n="navFeatures">Features</a>
+    <a href="#plans" data-i18n="navPricing">Pricing</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+    <label class="language-control"><span class="sr-only">Language</span>
+      <select id="languageSelect" aria-label="Select language">
+        <option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option>
+        <option value="es">🇪🇸 Español</option><option value="ar">🇸🇦 العربية الفصحى</option>
+        <option value="ary">🇲🇦 الدارجة المغربية</option><option value="zh">🇨🇳 中文</option>
+        <option value="ko">🇰🇷 한국어</option>
+      </select>
+    </label>
+  </nav>
   </header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="eyebrow">Developer toolkit</div>
+      <div class="eyebrow" data-i18n="heroKicker">Developer toolkit</div>
       <h1 id="hero-title">IL2CPP TOOL<br /><span>BY EMOLA</span></h1>
-      <p>Explore the IL2CPP testing toolkit, discover what each module does, and choose the access plan that fits your needs.</p>
-      <div class="prompt"><i></i> TOOLKIT MODULES · ACCESS PLANS · DIRECT CONTACT</div>
+      <p data-i18n="heroText">Explore the IL2CPP testing toolkit, discover what each module does, and choose the access plan that fits your needs.</p>
+      <div class="prompt"><i></i><span data-i18n="heroPrompt">TOOLKIT MODULES · ACCESS PLANS · DIRECT CONTACT</span></div>
+    </section>
+
+    <section class="wrap section download-section" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-title"><small data-i18n="downloadsKicker">// Downloads</small><h2 id="downloads-title" data-i18n="downloadsTitle">Choose your version</h2></div>
+      <p class="feature-intro" data-i18n="downloadsIntro">Choose the package that matches your installation method. Tap any image or card to open its download page.</p>
+      <div class="download-grid">
+        <a class="download-card" href="https://www.mediafire.com/file/lixcnc4u58rhizi/VIRTUAL+IL2CPP+TOOL+BY+SPINOX.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Download Virtual IL2CPP Tool">
+          <div class="download-art art-virtual">
+            <span class="art-kicker">SPINOX / MULTI-COPY</span>
+            <svg viewBox="0 0 240 128" role="img" aria-label="Three app windows and an injection arrow">
+              <rect x="25" y="28" width="94" height="72" rx="9" fill="#10231a" stroke="#7df5a0" stroke-width="2"/>
+              <rect x="42" y="15" width="94" height="72" rx="9" fill="#132c20" stroke="#57f287" stroke-width="2"/>
+              <rect x="59" y="2" width="94" height="72" rx="9" fill="#183927" stroke="#b8ffce" stroke-width="2"/>
+              <path d="M74 23h64M74 35h43M74 47h29" stroke="#b8ffce" stroke-width="4" stroke-linecap="round"/>
+              <path d="M167 50h40m-12-12 12 12-12 12" fill="none" stroke="#57f287" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="190" cy="88" r="13" fill="#57f287" opacity=".18"/><path d="M184 88h12m-6-6v12" stroke="#b8ffce" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="art-title">VIRTUAL IL2CPP</span>
+          </div>
+          <div class="download-body"><span class="download-tag" data-i18n="virtualTag">3 COPIERS · AUTO INJECTION</span>
+            <h3 data-i18n="virtualTitle">Virtual IL2CPP Tool</h3>
+            <p data-i18n="virtualDesc">Includes three copier options. Choose a game and the tool injects itself automatically.</p>
+            <span class="download-action"><span data-i18n="downloadAction">OPEN DOWNLOAD PAGE</span><b>↗</b></span>
+          </div>
+        </a>
+        <a class="download-card" href="https://www.mediafire.com/file/p16mftdhmaodi7e/Il2cpp+tool+Zygisk+Free.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Download Zygisk version">
+          <div class="download-art art-zygisk">
+            <span class="art-kicker">SYSTEM MODULE</span>
+            <svg viewBox="0 0 240 128" role="img" aria-label="Android system module symbol">
+              <path d="M120 8 176 39v50l-56 30-56-30V39Z" fill="#132c20" stroke="#57f287" stroke-width="2.5"/>
+              <path d="M120 26 159 48v32l-39 22-39-22V48Z" fill="#1c4930" stroke="#b8ffce" stroke-width="2"/>
+              <path d="M103 59h34M120 42v34" stroke="#d8ffe3" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="59" r="8" fill="#57f287"/>
+              <path d="m91 16-8-11m66 11 8-11" stroke="#b8ffce" stroke-width="4" stroke-linecap="round"/>
+            </svg><span class="art-title">ZYGISK MODULE</span>
+          </div>
+          <div class="download-body"><span class="download-tag" data-i18n="zygiskTag">MAGISK / ZYGISK MODULE</span>
+            <h3 data-i18n="zygiskTitle">Zygisk Version</h3>
+            <p data-i18n="zygiskDesc">Install the ZIP as a module from Magisk, then reboot your device.</p>
+            <span class="download-action"><span data-i18n="downloadAction">OPEN DOWNLOAD PAGE</span><b>↗</b></span>
+          </div>
+        </a>
+        <a class="download-card" href="https://www.mediafire.com/file/gooshbias1lkzpr/il2cpp+Tool+5.6+Free.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Download MOD APK version">
+          <div class="download-art art-mod">
+            <span class="art-kicker">IN-GAME PACKAGE</span>
+            <svg viewBox="0 0 240 128" role="img" aria-label="Phone with an app package">
+              <rect x="87" y="3" width="66" height="119" rx="12" fill="#10231a" stroke="#b8ffce" stroke-width="3"/>
+              <rect x="95" y="16" width="50" height="91" rx="5" fill="#1c4930"/>
+              <circle cx="120" cy="113" r="3" fill="#57f287"/><path d="M109 45h22m-11-11v22" stroke="#d8ffe3" stroke-width="5" stroke-linecap="round"/>
+              <path d="M55 43h20m-8-8 8 8-8 8M165 82h20m-8-8 8 8-8 8" fill="none" stroke="#57f287" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="39" y="58" width="22" height="22" rx="5" fill="#57f287" opacity=".22" stroke="#57f287"/><rect x="180" y="28" width="22" height="22" rx="5" fill="#57f287" opacity=".22" stroke="#57f287"/>
+            </svg><span class="art-title">MOD APK</span>
+          </div>
+          <div class="download-body"><span class="download-tag" data-i18n="modTag">MODIFIED GAME APK</span>
+            <h3 data-i18n="modTitle">MOD APK Version</h3>
+            <p data-i18n="modDesc">Choose this package when you want the tool merged directly into the game APK.</p>
+            <span class="download-action"><span data-i18n="downloadAction">OPEN DOWNLOAD PAGE</span><b>↗</b></span>
+          </div>
+        </a>
+        <a class="download-card tutorial-card" href="https://youtu.be/21mU-F6zYTI?si=HSMkGFEjd-NNXB8X" target="_blank" rel="noopener noreferrer" aria-label="Watch the MOD APK merge tutorial">
+          <div class="tutorial-image"><img src="https://img.youtube.com/vi/21mU-F6zYTI/hqdefault.jpg" alt="MOD APK merge tutorial thumbnail" loading="lazy"/><span class="play-button" aria-hidden="true">▶</span></div>
+          <div class="download-body"><span class="download-tag" data-i18n="tutorialKicker">VIDEO GUIDE</span>
+            <h3 data-i18n="tutorialTitle">How to merge the MOD APK</h3>
+            <p data-i18n="tutorialDesc">Watch the step-by-step video guide to learn how to merge the package into a game.</p>
+            <span class="download-action"><span data-i18n="tutorialAction">WATCH VIDEO</span><b>↗</b></span>
+          </div>
+        </a>
+      </div>
     </section>
     <section class="wrap section" id="features" aria-labelledby="features-title">
-      <div class="section-title"><small>// SPINOX V9 toolkit</small><h2 id="features-title">Explore every feature</h2></div>
-      <p class="feature-intro">Explore the modules included in SPINOX V9. Open a category, then select an individual feature to read its purpose and available controls.</p>
+      <div class="section-title"><small data-i18n="featureKicker">// SPINOX V9 toolkit</small><h2 id="features-title" data-i18n="featureTitle">Explore every feature</h2></div>
+      <p class="feature-intro" data-i18n="featureIntro">Browse the SPINOX V9 modules. Technical feature names stay as they appear inside the tool.</p>
       <div class="modules">
         <details class="module"><summary>01 / ESP TESTER</summary><div class="module-desc">Visual entity inspection and on-screen rendering tools. Select a class and configure the available visual overlays and source export.<div class="feature-list">
           <details class="feature"><summary>ESP ENABLE</summary><p>Enables or disables the ESP display for the selected target class.</p></details>
@@ -222,27 +343,109 @@
       </div>
     </section>
     <section class="wrap section" id="plans" aria-labelledby="plans-title">
-      <div class="section-title"><small>// Access plans</small><h2 id="plans-title">Choose your plan</h2></div>
+      <div class="section-title"><small data-i18n="plansKicker">// Access plans</small><h2 id="plans-title" data-i18n="plansTitle">Choose your plan</h2></div>
       <div class="plans">
-        <article class="plan"><div class="plan-name">Short term</div><div class="price"><sup>$</sup>10</div><div class="duration">3 months</div><div class="plan-line"></div><p>IL2CPP TOOL BY SPINOX access</p></article>
-        <article class="plan featured"><div class="plan-name">One year</div><div class="price"><sup>$</sup>15</div><div class="duration">1 year</div><div class="plan-line"></div><p>IL2CPP TOOL BY SPINOX access</p></article>
-        <article class="plan"><div class="plan-name">Lifetime</div><div class="price"><sup>$</sup>25</div><div class="duration">Lifetime</div><div class="plan-line"></div><p>IL2CPP TOOL BY SPINOX access</p></article>
+        <article class="plan"><div class="plan-name" data-i18n="planShort">Short term</div><div class="price"><sup>$</sup>10</div><div class="duration" data-i18n="duration3">3 months</div><div class="plan-line"></div><p data-i18n="planAccess">IL2CPP TOOL BY SPINOX access</p></article>
+        <article class="plan featured"><div class="plan-name" data-i18n="planYear">One year</div><div class="price"><sup>$</sup>15</div><div class="duration" data-i18n="durationYear">1 year</div><div class="plan-line"></div><p data-i18n="planAccess">IL2CPP TOOL BY SPINOX access</p></article>
+        <article class="plan"><div class="plan-name" data-i18n="planLifetime">Lifetime</div><div class="price"><sup>$</sup>25</div><div class="duration" data-i18n="durationLifetime">Lifetime</div><div class="plan-line"></div><p data-i18n="planAccess">IL2CPP TOOL BY SPINOX access</p></article>
       </div>
     </section>
     <section class="wrap payment" aria-labelledby="payment-heading">
-      <div class="payment-card"><div class="payment-title" id="payment-heading">Payment methods</div><div class="payment-list">
+      <div class="payment-card"><div class="payment-title" id="payment-heading" data-i18n="paymentTitle">Payment methods</div><div class="payment-list">
         <div class="pay-item"><svg viewBox="0 0 32 32" aria-label="AIRTM icon" role="img"><circle cx="16" cy="16" r="15" fill="#25B8A5"/><path d="M9 21.5 15.1 9h2l6 12.5h-3.7l-1-2.3h-5l-1 2.3H9Zm5.4-5h2.8l-1.4-3.3-1.4 3.3Z" fill="white"/></svg>AIRTM</div>
         <div class="pay-item"><svg viewBox="0 0 32 32" aria-label="PayPal icon" role="img"><path fill="#009cde" d="M8 4h11c5 0 7.8 2.8 7 7.1-.8 4.5-3.8 7-8.2 7h-4l-1.4 8H6L8 4Z"/><path fill="#003087" d="M5.2 8.2h10.1c4.4 0 6.8 2.3 6.2 6.1-.7 4-3.3 6.2-7.3 6.2h-3.5l-1.1 6.1H3.5L5.2 8.2Z"/><path fill="#fff" d="m11.4 17 .6-3.4h2.9c.9 0 1.4.5 1.2 1.5-.2 1.3-1 1.9-2.2 1.9h-2.5Z"/></svg>PayPal</div>
         <div class="pay-item"><svg viewBox="0 0 32 32" aria-label="Binance icon" role="img"><path fill="#F3BA2F" d="m16 2 4 4-4 4-4-4 4-4Zm-8 8 4 4-4 4-4-4 4-4Zm16 0 4 4-4 4-4-4 4-4Zm-8 8 4 4-4 4-4-4 4-4Zm-8 0 4 4-4 4-4-4 4-4Zm8-8 4 4-4 4-4-4 4-4Z"/></svg>Binance</div>
-      </div><p class="payment-note">Contact us for payment details.</p></div>
+      </div><p class="payment-note" data-i18n="paymentNote">Contact us for payment details.</p></div>
     </section>
     <section class="wrap contact" id="contact" aria-labelledby="contact-title">
-      <div class="contact-box"><div class="contact-copy"><small>Purchase & questions</small><h2 id="contact-title">Contact SPINOX</h2></div><div class="socials">
+      <div class="contact-box"><div class="contact-copy"><small data-i18n="contactKicker">Purchase & questions</small><h2 id="contact-title" data-i18n="contactTitle">Contact SPINOX</h2></div><div class="socials">
         <a class="social" href="https://t.me/EMOLAGUL" target="_blank" rel="noopener noreferrer" aria-label="Contact SPINOX on Telegram"><svg viewBox="0 0 24 24" role="img" aria-label="Telegram"><path fill="#57f287" d="M21.7 4.1 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.5l-5-1.6c-1.1-.4-1.1-1.1.2-1.6L20.6 3c.9-.3 1.7.2 1.1 1.1Z"/></svg><span>Telegram</span></a>
         <a class="social" href="https://wa.me/212649299264" target="_blank" rel="noopener noreferrer" aria-label="Contact SPINOX on WhatsApp"><svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#57f287" d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.5l5.9-1.5a11.8 11.8 0 0 0 5.7 1.5h.1A11.8 11.8 0 0 0 20.5 3.5ZM12 21.5h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21.5Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.5.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5H7.4c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1 3.4 1.4 3.4.9 4 .9s1.8-.7 2-1.4c.3-.7.3-1.3.2-1.4 0-.1-.2-.2-.5-.4Z"/></svg><span>WhatsApp</span></a>
       </div></div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="#top">EMOLA <span>/ IL2CPP</span></a><span>IL2CPP TOOL BY EMOLA</span></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><a class="footer-brand" href="#top">EMOLA <span>/ IL2CPP</span></a><span data-i18n="footerTag">IL2CPP TOOL BY EMOLA</span></div></footer>
+
+  <script>
+    (() => {
+      const T = {
+        en: {
+          navDownloads:"Downloads",navFeatures:"Features",navPricing:"Pricing",navContact:"Contact",heroKicker:"Developer toolkit",heroText:"Explore the IL2CPP testing toolkit, discover what each module does, and choose the access plan that fits your needs.",heroPrompt:"TOOLKIT MODULES · ACCESS PLANS · DIRECT CONTACT",
+          downloadsKicker:"// Downloads",downloadsTitle:"Choose your version",downloadsIntro:"Choose the package that matches your installation method. Tap any image or card to open its download page.",
+          virtualTag:"3 COPIERS · AUTO INJECTION",virtualTitle:"Virtual IL2CPP Tool",virtualDesc:"Includes three copier options. Choose a game and the tool injects itself automatically.",
+          zygiskTag:"MAGISK / ZYGISK MODULE",zygiskTitle:"Zygisk Version",zygiskDesc:"Install the ZIP as a module from Magisk, then reboot your device.",modTag:"MODIFIED GAME APK",modTitle:"MOD APK Version",modDesc:"Choose this package when you want the tool merged directly into the game APK.",
+          downloadAction:"OPEN DOWNLOAD PAGE",tutorialKicker:"VIDEO GUIDE",tutorialTitle:"How to merge the MOD APK",tutorialDesc:"Watch the step-by-step video guide to learn how to merge the package into a game.",tutorialAction:"WATCH VIDEO",
+          featureKicker:"// SPINOX V9 toolkit",featureTitle:"Explore every feature",featureIntro:"Browse the SPINOX V9 modules. Technical feature names stay as they appear inside the tool.",
+          plansKicker:"// Access plans",plansTitle:"Choose your plan",planShort:"Short term",duration3:"3 months",planYear:"One year",durationYear:"1 year",planLifetime:"Lifetime",durationLifetime:"Lifetime",planAccess:"IL2CPP TOOL BY SPINOX access",paymentTitle:"Payment methods",paymentNote:"Contact us for payment details.",contactKicker:"Purchase & questions",contactTitle:"Contact SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"Language"
+        },
+        fr: {
+          navDownloads:"Téléchargements",navFeatures:"Fonctionnalités",navPricing:"Tarifs",navContact:"Contact",heroKicker:"Outils pour développeurs",heroText:"Découvrez la boîte à outils IL2CPP, le rôle de chaque module et choisissez la formule d’accès qui vous convient.",heroPrompt:"MODULES · FORMULES · CONTACT DIRECT",
+          downloadsKicker:"// Téléchargements",downloadsTitle:"Choisissez votre version",downloadsIntro:"Choisissez le paquet correspondant à votre méthode d’installation. Touchez une image ou une carte pour ouvrir le téléchargement.",
+          virtualTag:"3 COPIEURS · INJECTION AUTO",virtualTitle:"Outil Virtual IL2CPP",virtualDesc:"Comprend trois options de copie. Choisissez un jeu : l’outil s’injecte automatiquement.",zygiskTag:"MODULE MAGISK / ZYGISK",zygiskTitle:"Version Zygisk",zygiskDesc:"Installez le ZIP comme module dans Magisk, puis redémarrez l’appareil.",modTag:"APK DE JEU MODIFIÉ",modTitle:"Version MOD APK",modDesc:"Choisissez ce paquet pour intégrer directement l’outil dans l’APK du jeu.",
+          downloadAction:"OUVRIR LE TÉLÉCHARGEMENT",tutorialKicker:"GUIDE VIDÉO",tutorialTitle:"Comment fusionner le MOD APK",tutorialDesc:"Regardez le tutoriel pour apprendre à intégrer le paquet dans un jeu.",tutorialAction:"REGARDER LA VIDÉO",
+          featureKicker:"// Outil SPINOX V9",featureTitle:"Découvrez les fonctionnalités",featureIntro:"Parcourez les modules SPINOX V9. Les noms techniques restent identiques à ceux affichés dans l’outil.",
+          plansKicker:"// Formules d’accès",plansTitle:"Choisissez votre formule",planShort:"Courte durée",duration3:"3 mois",planYear:"Un an",durationYear:"1 an",planLifetime:"À vie",durationLifetime:"À vie",planAccess:"Accès à IL2CPP TOOL BY SPINOX",paymentTitle:"Moyens de paiement",paymentNote:"Contactez-nous pour obtenir les détails de paiement.",contactKicker:"Achat et questions",contactTitle:"Contacter SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"Langue"
+        },
+        es: {
+          navDownloads:"Descargas",navFeatures:"Funciones",navPricing:"Precios",navContact:"Contacto",heroKicker:"Herramientas para desarrolladores",heroText:"Explora el kit de pruebas IL2CPP, descubre para qué sirve cada módulo y elige el plan de acceso adecuado.",heroPrompt:"MÓDULOS · PLANES · CONTACTO DIRECTO",
+          downloadsKicker:"// Descargas",downloadsTitle:"Elige tu versión",downloadsIntro:"Selecciona el paquete según cómo quieras instalar la herramienta. Pulsa una imagen o tarjeta para abrir la descarga.",
+          virtualTag:"3 COPIADORES · INYECCIÓN AUTOMÁTICA",virtualTitle:"Herramienta Virtual IL2CPP",virtualDesc:"Incluye tres opciones de copia. Elige un juego y la herramienta se inyectará automáticamente.",zygiskTag:"MÓDULO MAGISK / ZYGISK",zygiskTitle:"Versión Zygisk",zygiskDesc:"Instala el ZIP como módulo desde Magisk y después reinicia el dispositivo.",modTag:"APK DE JUEGO MODIFICADO",modTitle:"Versión MOD APK",modDesc:"Elige este paquete para integrar la herramienta directamente en el APK del juego.",
+          downloadAction:"ABRIR DESCARGA",tutorialKicker:"GUÍA EN VÍDEO",tutorialTitle:"Cómo integrar el MOD APK",tutorialDesc:"Mira el tutorial paso a paso para integrar el paquete en un juego.",tutorialAction:"VER VÍDEO",
+          featureKicker:"// Kit SPINOX V9",featureTitle:"Explora todas las funciones",featureIntro:"Explora los módulos SPINOX V9. Los nombres técnicos se mantienen como aparecen en la herramienta.",
+          plansKicker:"// Planes de acceso",plansTitle:"Elige tu plan",planShort:"Corto plazo",duration3:"3 meses",planYear:"Un año",durationYear:"1 año",planLifetime:"De por vida",durationLifetime:"De por vida",planAccess:"Acceso a IL2CPP TOOL BY SPINOX",paymentTitle:"Métodos de pago",paymentNote:"Contáctanos para conocer los detalles de pago.",contactKicker:"Compras y consultas",contactTitle:"Contactar con SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"Idioma"
+        },
+        ar: {
+          navDownloads:"التنزيلات",navFeatures:"المميزات",navPricing:"الأسعار",navContact:"اتصل بنا",heroKicker:"أدوات للمطورين",heroText:"اكتشف مجموعة أدوات IL2CPP، وتعرّف على وظيفة كل قسم، واختر خطة الوصول المناسبة لك.",heroPrompt:"الأقسام · خطط الوصول · تواصل مباشر",
+          downloadsKicker:"// التنزيلات",downloadsTitle:"اختر النسخة المناسبة",downloadsIntro:"اختر الحزمة حسب طريقة تثبيت الأداة. اضغط على أي صورة أو بطاقة لفتح صفحة التنزيل.",
+          virtualTag:"٣ نواسخ · حقن تلقائي",virtualTitle:"أداة Virtual IL2CPP",virtualDesc:"تضم ثلاثة نواسخ. اختر اللعبة وستقوم الأداة بحقن نفسها داخلها تلقائياً.",zygiskTag:"إضافة MAGISK / ZYGISK",zygiskTitle:"نسخة Zygisk",zygiskDesc:"ثبّت ملف ZIP كإضافة من خلال Magisk، ثم أعد تشغيل الجهاز.",modTag:"نسخة لعبة معدّلة APK",modTitle:"نسخة MOD APK",modDesc:"اختر هذه الحزمة عندما تريد دمج الأداة مباشرة داخل ملف APK الخاص باللعبة.",
+          downloadAction:"فتح صفحة التنزيل",tutorialKicker:"شرح بالفيديو",tutorialTitle:"طريقة دمج نسخة MOD APK",tutorialDesc:"شاهد الفيديو لمعرفة خطوات دمج الحزمة داخل إحدى الألعاب.",tutorialAction:"مشاهدة الفيديو",
+          featureKicker:"// أدوات SPINOX V9",featureTitle:"استكشف جميع المميزات",featureIntro:"تعرّف على أقسام SPINOX V9. أبقينا أسماء الخصائص التقنية كما تظهر داخل الأداة لتسهيل مطابقتها.",
+          plansKicker:"// خطط الوصول",plansTitle:"اختر خطتك",planShort:"قصيرة المدة",duration3:"3 أشهر",planYear:"سنة واحدة",durationYear:"سنة",planLifetime:"مدى الحياة",durationLifetime:"مدى الحياة",planAccess:"الوصول إلى IL2CPP TOOL BY SPINOX",paymentTitle:"طرق الدفع",paymentNote:"تواصل معنا لمعرفة تفاصيل الدفع.",contactKicker:"الشراء والاستفسارات",contactTitle:"تواصل مع SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"اللغة"
+        },
+        ary: {
+          navDownloads:"التحميل",navFeatures:"المميزات",navPricing:"الثمن",navContact:"تواصل معنا",heroKicker:"أدوات للمطورين",heroText:"تعرّف على أداة IL2CPP، شنو كيدير كل قسم، واختار الخطة اللي مناسبة ليك.",heroPrompt:"الأقسام · خطط الاستعمال · تواصل مباشر",
+          downloadsKicker:"// التحميل",downloadsTitle:"اختار النسخة اللي مناسبة ليك",downloadsIntro:"اختار الملف على حساب الطريقة اللي بغيتي تثبّت بها الأداة. كليكي على الصورة أو البطاقة باش تحل صفحة التحميل.",
+          virtualTag:"3 نواسخ · حقن أوتوماتيكي",virtualTitle:"أداة Virtual IL2CPP",virtualDesc:"فيها 3 نواسخ. اختار اللعبة والأداة كتدخل راسها فيها أوتوماتيكياً.",zygiskTag:"موديول MAGISK / ZYGISK",zygiskTitle:"نسخة Zygisk",zygiskDesc:"زيد ملف ZIP كموديول من داخل Magisk، ومن بعد عاود شعل التليفون.",modTag:"APK ديال اللعبة معدل",modTitle:"نسخة MOD APK",modDesc:"اختار هاد النسخة إلا بغيتي الأداة تكون مدموجة مباشرة مع APK ديال اللعبة.",
+          downloadAction:"حل صفحة التحميل",tutorialKicker:"شرح بالفيديو",tutorialTitle:"كيفاش تدمج MOD APK",tutorialDesc:"تفرج فالفيديو باش تعرف المراحل ديال دمج الحزمة مع اللعبة.",tutorialAction:"تفرج فالفيديو",
+          featureKicker:"// أداة SPINOX V9",featureTitle:"اكتشف المميزات",featureIntro:"شوف أقسام SPINOX V9. خليّنا أسماء الخصائص التقنية بالإنجليزية باش تلقاها بنفس الاسم داخل الأداة.",
+          plansKicker:"// خطط الاستعمال",plansTitle:"اختار الخطة ديالك",planShort:"مدة قصيرة",duration3:"3 شهور",planYear:"عام واحد",durationYear:"عام",planLifetime:"مدى الحياة",durationLifetime:"مدى الحياة",planAccess:"الولوج إلى IL2CPP TOOL BY SPINOX",paymentTitle:"طرق الأداء",paymentNote:"تواصل معنا باش تعرف تفاصيل الأداء.",contactKicker:"الشراء والأسئلة",contactTitle:"تواصل مع SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"اللغة"
+        },
+        zh: {
+          navDownloads:"下载",navFeatures:"功能",navPricing:"价格",navContact:"联系",heroKicker:"开发者工具包",heroText:"探索 IL2CPP 测试工具，了解各模块的用途，并选择适合你的访问方案。",heroPrompt:"工具模块 · 访问方案 · 直接联系",
+          downloadsKicker:"// 下载",downloadsTitle:"选择你的版本",downloadsIntro:"根据安装方式选择对应的软件包。点击任意图片或卡片即可打开下载页面。",
+          virtualTag:"3 个复制器 · 自动注入",virtualTitle:"Virtual IL2CPP 工具",virtualDesc:"包含三种复制器。选择游戏后，工具会自动注入游戏。",zygiskTag:"MAGISK / ZYGISK 模块",zygiskTitle:"Zygisk 版本",zygiskDesc:"通过 Magisk 将 ZIP 安装为模块，然后重启设备。",modTag:"修改版游戏 APK",modTitle:"MOD APK 版本",modDesc:"如果你希望工具直接集成到游戏 APK 中，请选择此版本。",
+          downloadAction:"打开下载页面",tutorialKicker:"视频教程",tutorialTitle:"如何合并 MOD APK",tutorialDesc:"观看分步视频教程，了解如何将软件包合并到游戏中。",tutorialAction:"观看视频",
+          featureKicker:"// SPINOX V9 工具包",featureTitle:"探索全部功能",featureIntro:"浏览 SPINOX V9 模块。技术功能名称保持与工具内显示一致，方便查找。",
+          plansKicker:"// 访问方案",plansTitle:"选择方案",planShort:"短期",duration3:"3 个月",planYear:"一年",durationYear:"1 年",planLifetime:"终身",durationLifetime:"终身",planAccess:"IL2CPP TOOL BY SPINOX 使用权限",paymentTitle:"付款方式",paymentNote:"请联系我们获取付款详情。",contactKicker:"购买与咨询",contactTitle:"联系 SPINOX",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"语言"
+        },
+        ko: {
+          navDownloads:"다운로드",navFeatures:"기능",navPricing:"요금",navContact:"문의",heroKicker:"개발자 도구 모음",heroText:"IL2CPP 테스트 도구를 살펴보고 각 모듈의 기능을 확인한 뒤 적합한 이용 플랜을 선택하세요.",heroPrompt:"도구 모듈 · 이용 플랜 · 직접 문의",
+          downloadsKicker:"// 다운로드",downloadsTitle:"버전 선택",downloadsIntro:"설치 방식에 맞는 패키지를 선택하세요. 이미지나 카드를 누르면 다운로드 페이지가 열립니다.",
+          virtualTag:"복사 도구 3개 · 자동 주입",virtualTitle:"Virtual IL2CPP 도구",virtualDesc:"세 가지 복사 도구가 포함되어 있습니다. 게임을 선택하면 도구가 자동으로 주입됩니다.",zygiskTag:"MAGISK / ZYGISK 모듈",zygiskTitle:"Zygisk 버전",zygiskDesc:"Magisk에서 ZIP 파일을 모듈로 설치한 다음 기기를 재부팅하세요.",modTag:"수정된 게임 APK",modTitle:"MOD APK 버전",modDesc:"도구를 게임 APK에 직접 통합하려면 이 패키지를 선택하세요.",
+          downloadAction:"다운로드 페이지 열기",tutorialKicker:"동영상 안내",tutorialTitle:"MOD APK 통합 방법",tutorialDesc:"패키지를 게임에 통합하는 방법을 단계별 동영상으로 확인하세요.",tutorialAction:"동영상 보기",
+          featureKicker:"// SPINOX V9 도구 모음",featureTitle:"모든 기능 살펴보기",featureIntro:"SPINOX V9 모듈을 확인하세요. 기술 기능 이름은 도구 안에서 찾기 쉽도록 원래 표기를 유지합니다.",
+          plansKicker:"// 이용 플랜",plansTitle:"플랜 선택",planShort:"단기",duration3:"3개월",planYear:"1년",durationYear:"1년",planLifetime:"평생",durationLifetime:"평생",planAccess:"IL2CPP TOOL BY SPINOX 이용 권한",paymentTitle:"결제 방법",paymentNote:"결제 세부 정보는 문의해 주세요.",contactKicker:"구매 및 문의",contactTitle:"SPINOX 문의",footerTag:"IL2CPP TOOL BY EMOLA",languageLabel:"언어"
+        }
+      };
+      const supported = Object.keys(T), select = document.getElementById("languageSelect");
+      const browser = (navigator.language || "en").toLowerCase();
+      const browserChoice = browser === "ar-ma" ? "ary" : browser.startsWith("ar") ? "ar" : browser.startsWith("fr") ? "fr" : browser.startsWith("es") ? "es" : browser.startsWith("zh") ? "zh" : browser.startsWith("ko") ? "ko" : "en";
+      let saved = null; try { saved = localStorage.getItem("spinox-language"); } catch (_) {}
+      function applyLanguage(language) {
+        const lang = supported.includes(language) ? language : "en", dict = T[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(dict,key)) el.textContent = dict[key];
+        });
+        document.documentElement.lang = lang === "ary" ? "ar-MA" : lang;
+        document.documentElement.dir = (lang === "ar" || lang === "ary") ? "rtl" : "ltr";
+        if (select) select.value = lang;
+        try { localStorage.setItem("spinox-language",lang); } catch (_) {}
+      }
+      if (select) select.addEventListener("change",e => applyLanguage(e.target.value));
+      applyLanguage(saved && supported.includes(saved) ? saved : browserChoice);
+    })();
+  </script>
+
 </body>
 </html>
